@@ -1,227 +1,238 @@
 ﻿#include <iostream>
+#include <clocale>
 #include <cctype>
-#include <cmath>
 #include <utility>
 
 using namespace std;
 
-void basics_calculator() {
+void ex_calc() {
     float a, b;
     char c;
     cout << "Введите первое число: ";
     cin >> a;
     cout << "Введите второе число: ";
     cin >> b;
-    cout << "Введите знак операции (+, -, *, /): ";
+    cout << "Введите знак оперции: ";
     cin >> c;
 
     switch (c) {
-        case '+': cout << "Ответ: " << a + b << '\n'; break;
-        case '-': cout << "Ответ: " << a - b << '\n'; break;
-        case '*': cout << "Ответ: " << a * b << '\n'; break;
-        case '/':
-            if (b != 0) cout << "Ответ: " << a / b << '\n';
-            else cout << "На ноль делить нельзя\n";
-            break;
-        default: cout << "Неизвестная операция\n"; break;
+    case '+': cout << "Ответ: " << a + b; break;
+    case '-': cout << "Ответ: " << a - b; break;
+    case '*': cout << "Ответ: " << a * b; break;
+    case '/': cout << "Ответ: " << a / b; break;
     }
+    cout << endl;
 }
 
-void basics_grades() {
+void ex_mark() {
     char mark;
-    cout << "Введите оценку (от A до F): ";
+    cout << "Введите оценку ( от A до F): ";
     cin >> mark;
-    mark = static_cast<char>(toupper(static_cast<unsigned char>(mark)));
-
+    mark = toupper(mark);
     switch (mark) {
-        case 'A': cout << "Отлично\n"; break;
-        case 'B': cout << "Хорошо\n"; break;
-        case 'C': cout << "Удовлетворительно\n"; break;
-        case 'D': cout << "Плохо\n"; break;
-        case 'F': cout << "Неудовлетворительно\n"; break;
-        default: cout << "Неверная оценка\n"; break;
+    case 'A': cout << "Отлично"; break;
+    case 'B': cout << "Хорошо"; break;
+    case 'C': cout << "Удовлитворительно"; break;
+    case 'D': cout << "Плохо"; break;
+    case 'F': cout << "Неудовлитворительно"; break;
     }
+    cout << endl;
 }
 
-void basics_fractions() {
+void ex_fractions_and_test() {
     float a, b, c, d, res1 = 0, res2 = 1;
-    char op, dummy;
-    cout << "Введите первую дробь (например 1/2): ";
-    cin >> a >> dummy >> b;
+    char op, dummy_char;
+    cout << "Введите первую дробь: ";
+    cin >> a >> dummy_char >> b;
     cout << "Введите вторую дробь: ";
-    cin >> c >> dummy >> d;
-    cout << "Введите знак операции: ";
+    cin >> c >> dummy_char >> d;
+    cout << "Введите знак оперции: ";
     cin >> op;
-
     switch (op) {
-        case '+': res1 = a * d + b * c; res2 = b * d; break;
-        case '-': res1 = a * d - b * c; res2 = b * d; break;
-        case '*': res1 = a * c; res2 = b * d; break;
-        case '/': res1 = a * d; res2 = b * c; break;
-        default: cout << "Неверная операция\n"; return;
+    case '+': res1 = a * d + b * c; res2 = c * d; break;
+    case '-': res1 = a * d - b * c; res2 = c * d; break;
+    case '*': res1 = a * b; res2 = c * d; break;
+    case '/': res1 = a * c; res2 = b * d; break;
     }
-    cout << "Результат: " << res1 << '/' << res2 << '\n';
-}
+    cout << res1 << dummy_char << res2 << endl;
 
-void basics_test_score() {
     int res;
-    cout << "Введите результат теста (0..100): ";
+    cout << "Введите результат теста: ";
     cin >> res;
-    switch (res / 10) {
-        case 0: case 1: case 2: case 3: cout << "Не прошел\n"; break;
-        case 4: case 5: case 6: case 7: cout << "Прошел\n"; break;
-        case 8: case 9: case 10: cout << "Автозачет\n"; break;
-        default: cout << "Некорректный балл\n"; break;
+    res = res / 10;
+    switch (res) {
+    case 0: case 1: case 2: case 3: cout << "Не прошел"; break;
+    case 4: case 5: case 6: case 7: cout << "Прошел"; break;
+    case 8: case 9: case 10: cout << "Автозачет"; break;
     }
+    cout << endl;
 }
 
-void basics_mini_game() {
-    int action;
-    int hp = 100;
+void ex_game() {
+    int action; // Мини-игра
+    int HP = 100;
     do {
-        cout << "1) Атаковать  2) Защищаться  3) Зелье  4) Сбежать\n";
+        std::cout << "Выберите действие: " << endl << "1) Атаковать" << endl << "2) Защищаться" << endl << "3) Выпить зелье" << endl << "4) Сбежать" << endl;
         cin >> action;
         switch (action) {
-            case 1:
-                hp -= 20;
-                cout << "HP: " << hp << '\n';
-                if (hp <= 0) cout << "Персонаж погиб\n";
-                break;
-            case 2:
-                hp -= 5;
-                cout << "HP: " << hp << '\n';
-                if (hp <= 0) cout << "Персонаж погиб\n";
-                break;
-            case 3:
-                hp = min(100, hp + 20);
-                cout << "HP: " << hp << '\n';
-                break;
-            case 4:
-                cout << "Персонаж сбежал\n";
-                break;
-            default:
-                cout << "Неверное действие\n";
-                break;
+        case 1:
+            HP = HP - 20;
+            std::cout << "Ваше здоровье:" << HP << endl;
+            if (HP <= 0) std::cout << "Ваш персонаж погиб" << endl;
+            break;
+        case 2:
+            HP = HP - 5;
+            std::cout << "Ваше здоровье: " << HP << endl;
+            if (HP <= 0) std::cout << "Ваш персонаж погиб" << endl;
+            break;
+        case 3:
+            HP = HP + 20;
+            if (HP > 100) HP = 100;
+            std::cout << "Ваше здоровье: " << HP << endl;
+            break;
+        case 4:
+            std::cout << "Ваш персонаж сбежал" << endl;
+            break;
         }
-    } while (hp > 0 && action != 4);
-    cout << "Игра окончена\n";
+    } while (HP > 0 && action != 4);
+    std::cout << "Игра окончена" << endl;
 }
 
-void basics_reverse_number() {
+void ex_reverse() {
     int a;
-    cout << "Введите целое число: ";
+    cout << "Введите целое число: "; // Обртаный порядок
     cin >> a;
     while (a > 0) {
-        cout << (a % 10);
+        cout << a % 10;
         a /= 10;
     }
-    cout << '\n';
+    cout << endl;
 }
 
-void basics_fibonacci() {
-    int n;
-    long long a = 0, b = 1;
-    cout << "Сколько элементов Фибоначчи вывести: ";
+void ex_fib() {
+    int n, f, a = 0, b = 1;
+    cout << "Введите количество элементов последовательности Фибоначчи: "; // последовательность Фибоначчи
     cin >> n;
     for (int i = 0; i < n; i++) {
-        cout << a << ' ';
-        long long next = a + b;
-        a = b;
-        b = next;
+        cout << a << " ";
+        f = a + b;
+        swap(a, b);
+        swap(b, f);
     }
-    cout << '\n';
+    cout << endl;
 }
 
-void basics_mult_table() {
+void ex_table() {
     int n;
-    cout << "Введите n: ";
+    cout << "Введите число n: "; // Таблица умножения
     cin >> n;
     for (int i = 1; i <= n; ++i) {
         for (int j = 1; j <= n; ++j) {
-            cout << i * j << '\t';
+            cout << i * j << "  ";
         }
-        cout << '\n';
+        cout << endl;
     }
 }
 
-void basics_primes() {
+void ex_primes() {
     int a, b;
-    cout << "Введите промежуток [a, b]: ";
+    cout << "Введите промежуток [a,b] через пробел: "; // Вывод простых чисел из промежутка
     cin >> a >> b;
     for (int i = a; i <= b; i++) {
         if (i <= 1) continue;
-        bool prime = true;
-        for (int j = 2; j * j <= i; j++) {
-            if (i % j == 0) { prime = false; break; }
+        int j = 2;
+        for (; j < i; j++) {
+            if (i % j == 0) break;
         }
-        if (prime) cout << i << ' ';
+        if (j == i) cout << i << " ";
     }
-    cout << '\n';
+    cout << endl;
 }
 
-void basics_max_digit() {
-    int num, max_dig = 0;
-    cout << "Введите число: ";
+void ex_max_dig() {
+    int num, dig, max_dig = 0;
+    cout << "Введите число: "; // Максимальная цифра из введенного числа
     cin >> num;
-    num = abs(num);
     while (num > 0) {
-        int dig = num % 10;
-        if (dig > max_dig) max_dig = dig;
-        num /= 10;
+        dig = num % 10;
+        if (dig > max_dig) swap(dig, max_dig);
+        num = num / 10;
     }
-    cout << "Макс. цифра: " << max_dig << '\n';
+    cout << max_dig << endl;
 }
 
-void basics_collatz() {
-    long long num;
+void ex_collatz() {
+    int num;
     cout << "Введите число: ";
     cin >> num;
-    cout << num << ' ';
+    cout << num << " ";
     while (num != 1) {
-        num = (num % 2 == 0) ? (num / 2) : (num * 3 + 1);
-        cout << num << ' ';
+        if (num % 2 == 0) num = num / 2;
+        else if (num % 2 != 0) num = num * 3 + 1;
+        cout << num << " ";
     }
-    cout << '\n';
+    cout << endl;
 }
 
-void basics_perfect_number() {
-    int m, sum = 0;
-    cout << "Введите M: ";
-    cin >> m;
-    for (int j = 1; j < m; j++) {
-        if (m % j == 0) sum += j;
+void ex_perfect() {
+    int M, div = 0;
+    cout << "Введите число M: "; // совершенное число
+    cin >> M;
+    for (int j = 1; j < M; j++) {
+        if (M % j == 0) div += j;
     }
-    cout << "Сумма делителей: " << sum << '\n';
-    cout << (m == sum ? "Совершенное число\n" : "Несовершенное число\n");
+    cout << "Сумма делителей равна " << div << endl;
+    if (M == div) cout << M << " - совершенное число\n";
+    else cout << M << " - несовершенное число\n";
 }
 
-void basics_chess() {
+void ex_chess() {
     for (int i = 0; i < 8; i++) {
         for (int j = 0; j < 8; j++) {
-            cout << ((i + j) % 2 == 0 ? "# " : ". ");
+            if ((i + j) % 2 == 0) cout << "# ";
+            else cout << ". ";
         }
-        cout << '\n';
+        cout << endl;
     }
-    char l1, l2;
-    int n1, n2;
-    cout << "Первая клетка (например A 3): ";
-    cin >> l1 >> n1;
-    cout << "Вторая клетка (например E 4): ";
-    cin >> l2 >> n2;
-    int c1 = toupper(static_cast<unsigned char>(l1)) - 'A' + 1;
-    int c2 = toupper(static_cast<unsigned char>(l2)) - 'A' + 1;
-    cout << (((c1 + n1) % 2 == (c2 + n2) % 2) ? "Один цвет\n" : "Разный цвет\n");
+
+    char letter1, letter2;
+    int num1, num2;
+
+    cout << "Первая клетка (например, A 3): ";
+    cin >> letter1 >> num1;
+    cout << "Вторая клетка (например, E 4): ";
+    cin >> letter2 >> num2;
+
+    int col1 = letter1 - 'A' + 1;
+    int col2 = letter2 - 'A' + 1;
+
+    int color1 = 1, color2 = 1;
+    for (int k = 0; k < col1 + num1; k++) color1 *= -1;
+    for (int k = 0; k < col2 + num2; k++) color2 *= -1;
+
+    if (color1 == color2) cout << "Один цвет" << endl;
+    else cout << "Разный цвет" << endl;
 }
 
-void basics_biomes() {
+void ex_biomes() {
     int y, x;
-    cout << "Введите координаты y x: ";
-    cin >> y >> x;
-    if (y < 0 || y > 4 || x < 0 || x > 4) {
-        cout << "Неверные координаты\n";
-        return;
+    std::cout << "Enter the coordinats" << '\n';
+    std::cin >> y >> x;
+    char c;
+
+    if (y >= (-x + 6)) c = 'd';
+    else if (y <= (-x + 2)) c = 'p';
+    else c = 'f';
+
+    if (y <= 4 && x <= 4 && x >= 0 && y >= 0) {
+        switch (c) {
+        case 'd': std::cout << "Its desert"; break;
+        case 'p': /* std::cout << "Its plane"; */ break;
+        case 'f': std::cout << "Its forest"; break;
+        }
     }
-    if (y >= -x + 6) cout << "Desert\n";
-    else if (y <= -x + 2) cout << "Plain\n";
-    else cout << "Forest\n";
+    else {
+        std::cout << "Неверные координаты";
+    }
+    std::cout << '\n';
 }

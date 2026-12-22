@@ -1,97 +1,118 @@
 ﻿#include <iostream>
-
-using namespace std;
+#include <clocale>
+#include <utility>
 
 namespace {
-int scalar_prod(const int a[], int n1, const int b[], int n2) {
-    if (n1 != n2) {
-        cout << "Массивы разной длины\n";
-        return 0;
-    }
-    int res = 0;
-    for (int i = 0; i < n1; i++) res += a[i] * b[i];
-    return res;
-}
+    const int HEIGHT{ 2 };
+    const int WIDTH{ 3 };
+    const int SIZE{ 100 };
 
-void print_transposed(const int arr[], int width, int height) {
-    for (int j = 0; j < height; j++) {
-        for (int i = 0; i < width; i++) cout << arr[i * height + j] << ' ';
-        cout << '\n';
+    int scalar(const int arr1[], const int& size1, const int arr2[], const int& size2) {
+        if (size1 != size2) {
+            std::cout << "Массивы долны быть одинаковой длины" << std::endl;
+        }
+        int result{ 0 };
+        for (int i{ 0 }; i < size1; i++) result += arr1[i] * arr2[i];
+        return result;
     }
-}
+
+    void trans(const int arr[], int width, int height) {
+        for (int j{ 0 }; j < height; j++) {
+            for (int i{ 0 }; i < width; i++) std::cout << arr[i * height + j] << ' ';
+            std::cout << '\n';
+        }
+    }
 } // namespace
 
-void arrays_basics() {
-    int n;
-    cout << "Размер массива (до 100): ";
-    cin >> n;
-    if (n < 1 || n > 100) return;
-
-    int arr[100];
-    for (int i = 0; i < n; i++) cin >> arr[i];
-
-    cout << "Обратный порядок: ";
-    for (int i = n - 1; i >= 0; i--) cout << arr[i] << ' ';
-    cout << '\n';
-}
-
-void arrays_scalar() {
-    int a[3] = {1, 2, 3};
-    int b[3] = {4, 5, 6};
-    cout << "Скалярное произведение: " << scalar_prod(a, 3, b, 3) << '\n';
-}
-
-void arrays_transpose() {
-    int matr[6] = {1, 2, 3, 4, 5, 6};
-    print_transposed(matr, 2, 3);
-}
-
-void arrays_conv1d() {
-    const int N = 7, M = 3;
-    int arr[N] = {1, 3, -2, 1, 5, 6, 2};
-    int filter[M] = {-1, 0, 1};
-    for (int i = 0; i < N - M + 1; i++) {
-        int s = 0;
-        for (int j = 0; j < M; j++) s += filter[j] * arr[i + j];
-        cout << s << ' ';
+void ex_arrays_demo() {
+    int array[SIZE]{ 1, 2, 3, 4, 5 };
+    int array2[SIZE]{ 0 };
+    for (int i = 0; i < 5; i++) {
+        std::cout << "Введите элемент массива: ";
+        std::cin >> array2[i];
     }
-    cout << '\n';
+    std::cout << "Элементы массива: ";
+    for (int i = 0; i < 5; i++) std::cout << array2[i] << " ";
+    std::cout << std::endl;
+    (void)array;
 }
 
-void arrays_conv2d() {
-    const int H = 5, W = 5, Hk = 2, Wk = 2;
-    int arr[H][W] = {
+void ex_scalar() {
+    const int n1{ 3 };
+    const int n2{ 3 };
+    int a[n1]{ 1, 2, 3 };
+    int b[n2]{ 4, 5, 6 };
+    int ans = scalar(a, n1, b, n2);
+    std::cout << ans << '\n';
+}
+
+void ex_transpose() {
+    int width = 2;
+    int height = 3;
+    int matr[] = { 1, 2, 3, 4, 5, 6 };
+    trans(matr, width, height);
+}
+
+void ex_conv1d() {
+    const int N{ 7 };
+    const int M{ 3 };
+    int arr[N]{ 1, 3, -2, 1, 5, 6, 2 };
+    int filter[M] = { -1, 0, 1 };
+    int res[N - M + 1];
+    for (int i{ 0 }; i < N - M + 1; i++) {
+        res[i] = 0;
+        for (int j{ 0 }; j < M; j++) res[i] += filter[j] * arr[i + j];
+        std::cout << res[i] << ' ';
+    }
+    std::cout << '\n';
+}
+
+void ex_conv2d() {
+    const int W{ 5 }, H{ 5 }, Wk{ 2 }, Hk{ 2 };
+    int arr[H][W]{
         {1, 2, 3, 4, 5}, {6, 7, 8, 9, 1}, {2, 3, 4, 5, 6},
         {7, 8, 9, 1, 2}, {3, 4, 5, 6, 7}
     };
-    int filter[Hk][Wk] = {{-1, 1}, {-1, 1}};
-    for (int i = 0; i < H - Hk + 1; i++) {
-        for (int j = 0; j < W - Wk + 1; j++) {
-            int s = 0;
-            for (int ki = 0; ki < Hk; ki++)
-                for (int kj = 0; kj < Wk; kj++)
-                    s += filter[ki][kj] * arr[i + ki][j + kj];
-            cout << s << ' ';
+    int filter[Hk][Wk]{ {-1, 1}, {-1, 1} };
+    int res[H - Hk + 1][W - Wk + 1];
+    for (int i{ 0 }; i < H - Hk + 1; i++) {
+        for (int j{ 0 }; j < W - Wk + 1; j++) {
+            res[i][j] = 0;
+            for (int ki{ 0 }; ki < Hk; ki++)
+                for (int kj{ 0 }; kj < Wk; kj++)
+                    res[i][j] += filter[ki][kj] * arr[i + ki][j + kj];
+            std::cout << res[i][j] << ' ';
         }
-        cout << '\n';
+        std::cout << '\n';
     }
 }
 
-void arrays_pooling() {
-    const int H = 5, W = 5, Hk = 2, Wk = 2;
-    int arr[H][W] = {
+void ex_pooling() {
+    const int W{ 5 }, H{ 5 }, Wk{ 2 }, Hk{ 2 };
+    int arr[H][W]{
         {1, 2, 3, 4, 5}, {6, 7, 8, 9, 1}, {2, 3, 4, 5, 6},
         {7, 8, 9, 1, 2}, {3, 4, 5, 6, 7}
     };
-    cout << "Max pool:\n";
-    for (int i = 0; i < H - Hk + 1; i++) {
-        for (int j = 0; j < W - Wk + 1; j++) {
-            int mx = arr[i][j];
-            for (int ki = 0; ki < Hk; ki++)
-                for (int kj = 0; kj < Wk; kj++)
-                    if (arr[i + ki][j + kj] > mx) mx = arr[i + ki][j + kj];
-            cout << mx << ' ';
+    int max_pool[H - Hk + 1][W - Wk + 1];
+    double avg_pool[H - Hk + 1][W - Wk + 1];
+    for (int i{ 0 }; i < H - Hk + 1; i++) {
+        for (int j{ 0 }; j < W - Wk + 1; j++) {
+            max_pool[i][j] = arr[i][j];
+            for (int ki{ 0 }; ki < Hk; ki++)
+                for (int kj{ 0 }; kj < Wk; kj++)
+                    if (arr[i + ki][j + kj] > max_pool[i][j]) max_pool[i][j] = arr[i + ki][j + kj];
+            std::cout << max_pool[i][j] << ' ';
         }
-        cout << '\n';
+        std::cout << '\n';
+    }
+    for (int i{ 0 }; i < H - Hk + 1; i++) {
+        for (int j{ 0 }; j < W - Wk + 1; j++) {
+            double sum{ 0 };
+            for (int ki{ 0 }; ki < Hk; ki++)
+                for (int kj{ 0 }; kj < Wk; kj++) sum += arr[i + ki][j + kj];
+            avg_pool[i][j] = sum / (Hk * Wk);
+            std::cout << avg_pool[i][j] << ' ';
+        }
+        std::cout << '\n';
     }
 }

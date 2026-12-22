@@ -1,113 +1,95 @@
 ﻿#include <iostream>
 #include <clocale>
-#ifdef _WIN32
-#include <windows.h>
-#endif
 
 using namespace std;
 
-void basics_calculator();
-void basics_grades();
-void basics_fractions();
-void basics_test_score();
-void basics_mini_game();
-void basics_reverse_number();
-void basics_fibonacci();
-void basics_mult_table();
-void basics_primes();
-void basics_max_digit();
-void basics_collatz();
-void basics_perfect_number();
-void basics_chess();
-void basics_biomes();
+void ex_calc();
+void ex_mark();
+void ex_fractions_and_test();
+void ex_game();
+void ex_reverse();
+void ex_fib();
+void ex_table();
+void ex_primes();
+void ex_max_dig();
+void ex_collatz();
+void ex_perfect();
+void ex_chess();
+void ex_biomes();
 
-void funcs_overloads();
-void funcs_limit();
-void funcs_refs();
+void ex_funcs_demo();
+void ex_limit();
+void ex_refs_demo();
 
-void arrays_basics();
-void arrays_scalar();
-void arrays_transpose();
-void arrays_conv1d();
-void arrays_conv2d();
-void arrays_pooling();
+void ex_arrays_demo();
+void ex_scalar();
+void ex_transpose();
+void ex_conv1d();
+void ex_conv2d();
+void ex_pooling();
 
-void strings_lengths();
-void strings_word_len();
-void strings_compare();
-void strings_sort3();
-void strings_unique();
+void ex_str_len();
+void ex_str_words();
+void ex_str_compare1();
+void ex_str_sort3_1();
+void ex_str_sort3_2();
+void ex_str_unic();
 
-void enums_weekend();
-void enums_move();
-void enums_seasons();
-void enums_turnstile();
-void enums_rps();
+void ex_enum_weekend();
+void ex_enum_move();
+void ex_enum_seasons();
+void ex_enum_turnstile();
+void ex_enum_rps();
 
 int main() {
     setlocale(LC_ALL, "Russian");
-
     int choice;
     do {
-        cout << "\n=== Практика C++ ===\n";
-        cout << "1. Калькулятор          2. Оценки A-F         3. Дроби\n";
-        cout << "4. Баллы теста          5. Мини-игра (HP)      6. Число наоборот\n";
-        cout << "7. Фибоначчи            8. Таблица умножения   9. Простые числа\n";
-        cout << "10. Макс. цифра         11. Гипотеза Коллатца  12. Совершенное число\n";
-        cout << "13. Шахматы             14. Координаты/биомы   15. Перегрузка функций\n";
-        cout << "16. Предел функции      17. Ссылки в функциях  18. Массивы (база)\n";
-        cout << "19. Скалярное произв.   20. Транспонирование   21. Свертка 1D\n";
-        cout << "22. Свертка 2D          23. Пулинг (max/avg)   24. Длины строк\n";
-        cout << "25. Слова по длине      26. Сравнение слов     27. Сортировка 3 слов\n";
-        cout << "28. Уник. символы        29. Выходной (enum)    30. Движение 3D\n";
-        cout << "31. Времена года        32. Турникет           33. Камень/ножницы/бумага\n";
-        cout << "0. Выход\n";
-        cout << "Выбор: ";
-
-        if (!(cin >> choice)) {
-            cin.clear();
-            cin.ignore(10000, '\n');
-            continue;
-        }
+        cout << "\n1. Калькулятор\n2. Оценки\n3. Дроби и тест\n4. Мини-игра\n5. Обратный порядок\n";
+        cout << "6. Фибоначчи\n7. Таблица умножения\n8. Простые числа\n9. Макс. цифра\n10. Коллатц\n";
+        cout << "11. Совершенное число\n12. Шахматы\n13. Координаты/биомы\n14. Функции (ex1-ex5, print, RectArea)\n";
+        cout << "15. Предел (lim)\n16. Ссылки\n17. Массивы (исходный блок)\n18. Скалярное\n19. Транспонирование\n";
+        cout << "20. Свертка 1D\n21. Свертка 2D\n22. Пулинг\n23. Длина строк\n24. Слова по длине\n";
+        cout << "25. Сравнение слов\n26. Сортировка 3 слов (v1)\n27. Сортировка 3 слов (strcmp)\n28. Уникальные символы\n";
+        cout << "29. Выходной (enum)\n30. Движение\n31. Времена года\n32. Турникет\n33. Камень/ножницы/бумага\n0. Выход\n";
+        cin >> choice;
 
         switch (choice) {
-            case 1: basics_calculator(); break;
-            case 2: basics_grades(); break;
-            case 3: basics_fractions(); break;
-            case 4: basics_test_score(); break;
-            case 5: basics_mini_game(); break;
-            case 6: basics_reverse_number(); break;
-            case 7: basics_fibonacci(); break;
-            case 8: basics_mult_table(); break;
-            case 9: basics_primes(); break;
-            case 10: basics_max_digit(); break;
-            case 11: basics_collatz(); break;
-            case 12: basics_perfect_number(); break;
-            case 13: basics_chess(); break;
-            case 14: basics_biomes(); break;
-            case 15: funcs_overloads(); break;
-            case 16: funcs_limit(); break;
-            case 17: funcs_refs(); break;
-            case 18: arrays_basics(); break;
-            case 19: arrays_scalar(); break;
-            case 20: arrays_transpose(); break;
-            case 21: arrays_conv1d(); break;
-            case 22: arrays_conv2d(); break;
-            case 23: arrays_pooling(); break;
-            case 24: strings_lengths(); break;
-            case 25: strings_word_len(); break;
-            case 26: strings_compare(); break;
-            case 27: strings_sort3(); break;
-            case 28: strings_unique(); break;
-            case 29: enums_weekend(); break;
-            case 30: enums_move(); break;
-            case 31: enums_seasons(); break;
-            case 32: enums_turnstile(); break;
-            case 33: enums_rps(); break;
-            case 0: cout << "Пока!\n"; break;
-            default: cout << "Нет такого пункта.\n"; break;
+        case 1: ex_calc(); break;
+        case 2: ex_mark(); break;
+        case 3: ex_fractions_and_test(); break;
+        case 4: ex_game(); break;
+        case 5: ex_reverse(); break;
+        case 6: ex_fib(); break;
+        case 7: ex_table(); break;
+        case 8: ex_primes(); break;
+        case 9: ex_max_dig(); break;
+        case 10: ex_collatz(); break;
+        case 11: ex_perfect(); break;
+        case 12: ex_chess(); break;
+        case 13: ex_biomes(); break;
+        case 14: ex_funcs_demo(); break;
+        case 15: ex_limit(); break;
+        case 16: ex_refs_demo(); break;
+        case 17: ex_arrays_demo(); break;
+        case 18: ex_scalar(); break;
+        case 19: ex_transpose(); break;
+        case 20: ex_conv1d(); break;
+        case 21: ex_conv2d(); break;
+        case 22: ex_pooling(); break;
+        case 23: ex_str_len(); break;
+        case 24: ex_str_words(); break;
+        case 25: ex_str_compare1(); break;
+        case 26: ex_str_sort3_1(); break;
+        case 27: ex_str_sort3_2(); break;
+        case 28: ex_str_unic(); break;
+        case 29: ex_enum_weekend(); break;
+        case 30: ex_enum_move(); break;
+        case 31: ex_enum_seasons(); break;
+        case 32: ex_enum_turnstile(); break;
+        case 33: ex_enum_rps(); break;
+        case 0: break;
         }
     } while (choice != 0);
-
     return 0;
 }

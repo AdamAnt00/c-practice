@@ -5,3 +5,6 @@ Release/
 .vs/
 *.user
 *.filters
+*.TMP
+*.tmp
+*~
